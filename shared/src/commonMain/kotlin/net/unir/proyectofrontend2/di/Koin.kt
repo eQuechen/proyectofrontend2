@@ -9,10 +9,12 @@ import net.unir.proyectofrontend2.data.local.AgentStorage
 import net.unir.proyectofrontend2.data.local.ExpressionStorage
 import net.unir.proyectofrontend2.data.local.InMemoryAgentStorage
 import net.unir.proyectofrontend2.data.local.InMemoryExpressionStorage
+import net.unir.proyectofrontend2.data.local.InMemoryLanguageStorage
 import net.unir.proyectofrontend2.data.local.InMemoryManifestationStorage
 import net.unir.proyectofrontend2.data.local.InMemoryPostStorage
 import net.unir.proyectofrontend2.data.local.InMemoryUserStorage
 import net.unir.proyectofrontend2.data.local.InMemoryWorkStorage
+import net.unir.proyectofrontend2.data.local.LanguageStorage
 import net.unir.proyectofrontend2.data.local.ManifestationStorage
 import net.unir.proyectofrontend2.data.local.PostStorage
 import net.unir.proyectofrontend2.data.local.UserStorage
@@ -21,16 +23,19 @@ import net.unir.proyectofrontend2.data.remote.AgentApi
 import net.unir.proyectofrontend2.data.remote.ExpressionApi
 import net.unir.proyectofrontend2.data.remote.KtorAgentApi
 import net.unir.proyectofrontend2.data.remote.KtorExpressionApi
+import net.unir.proyectofrontend2.data.remote.KtorLanguageApi
 import net.unir.proyectofrontend2.data.remote.KtorManifestationApi
 import net.unir.proyectofrontend2.data.remote.KtorPostApi
 import net.unir.proyectofrontend2.data.remote.KtorUserApi
 import net.unir.proyectofrontend2.data.remote.KtorWorkApi
+import net.unir.proyectofrontend2.data.remote.LanguageApi
 import net.unir.proyectofrontend2.data.remote.ManifestationApi
 import net.unir.proyectofrontend2.data.remote.PostApi
 import net.unir.proyectofrontend2.data.remote.UserApi
 import net.unir.proyectofrontend2.data.remote.WorkApi
 import net.unir.proyectofrontend2.data.repository.AgentRepository
 import net.unir.proyectofrontend2.data.repository.ExpressionRepository
+import net.unir.proyectofrontend2.data.repository.LanguageRepository
 import net.unir.proyectofrontend2.data.repository.ManifestationRepository
 import net.unir.proyectofrontend2.data.repository.PostRepository
 import net.unir.proyectofrontend2.data.repository.UserRepository
@@ -51,6 +56,7 @@ val dataModule = module {
 
     single<AgentApi> { KtorAgentApi(client = get()) }
     single<ExpressionApi> { KtorExpressionApi(client = get()) }
+    single<LanguageApi> { KtorLanguageApi(client = get()) }
     single<ManifestationApi> { KtorManifestationApi(client = get()) }
     single<PostApi> { KtorPostApi(client = get()) }
     single<UserApi> { KtorUserApi(client = get()) }
@@ -58,6 +64,7 @@ val dataModule = module {
 
     single<AgentStorage> { InMemoryAgentStorage() }
     single<ExpressionStorage> { InMemoryExpressionStorage() }
+    single<LanguageStorage> { InMemoryLanguageStorage() }
     single<ManifestationStorage> { InMemoryManifestationStorage() }
     single<PostStorage> { InMemoryPostStorage() }
     single<UserStorage> { InMemoryUserStorage() }
@@ -79,6 +86,12 @@ val dataModule = module {
         ManifestationRepository(
             manifestationApi = get(),
             manifestationStorage = get(),
+        ).apply { initialize() }
+    }
+    single {
+        LanguageRepository(
+            languageApi = get(),
+            languageStorage = get(),
         ).apply { initialize() }
     }
     single {
