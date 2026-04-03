@@ -20,8 +20,10 @@ import net.unir.proyectofrontend2.data.local.PostStorage
 import net.unir.proyectofrontend2.data.local.UserStorage
 import net.unir.proyectofrontend2.data.local.WorkStorage
 import net.unir.proyectofrontend2.data.remote.AgentApi
+import net.unir.proyectofrontend2.data.remote.BibliographicApi
 import net.unir.proyectofrontend2.data.remote.ExpressionApi
 import net.unir.proyectofrontend2.data.remote.KtorAgentApi
+import net.unir.proyectofrontend2.data.remote.KtorBibliographicApi
 import net.unir.proyectofrontend2.data.remote.KtorExpressionApi
 import net.unir.proyectofrontend2.data.remote.KtorLanguageApi
 import net.unir.proyectofrontend2.data.remote.KtorManifestationApi
@@ -34,6 +36,7 @@ import net.unir.proyectofrontend2.data.remote.PostApi
 import net.unir.proyectofrontend2.data.remote.UserApi
 import net.unir.proyectofrontend2.data.remote.WorkApi
 import net.unir.proyectofrontend2.data.repository.AgentRepository
+import net.unir.proyectofrontend2.data.repository.BibliographicRepository
 import net.unir.proyectofrontend2.data.repository.ExpressionRepository
 import net.unir.proyectofrontend2.data.repository.LanguageRepository
 import net.unir.proyectofrontend2.data.repository.ManifestationRepository
@@ -55,6 +58,7 @@ val dataModule = module {
     }
 
     single<AgentApi> { KtorAgentApi(client = get()) }
+    single<BibliographicApi> { KtorBibliographicApi(client = get()) }
     single<ExpressionApi> { KtorExpressionApi(client = get()) }
     single<LanguageApi> { KtorLanguageApi(client = get()) }
     single<ManifestationApi> { KtorManifestationApi(client = get()) }
@@ -75,6 +79,11 @@ val dataModule = module {
             agentApi = get(),
             agentStorage = get(),
         ).apply { initialize() }
+    }
+    single {
+        BibliographicRepository(
+            bibliographicApi = get(),
+        )
     }
     single {
         ExpressionRepository(
