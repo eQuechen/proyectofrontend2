@@ -8,9 +8,9 @@ class KtorPostApi(
 ) : AbstractKtorApi(client), PostApi {
     companion object {
         private const val BASE_ENDPOINT =
-            "https://raw.githubusercontent.com/jesuscastaner/proyectofrontend2/main/testapi"
+            "http://10.0.2.2:8080/api"
     }
 
     override suspend fun getPosts(): List<Post> =
-        get("${BASE_ENDPOINT}/posts.json", default = emptyList())
+        get("${BASE_ENDPOINT}/posts", default = emptyList())
 }

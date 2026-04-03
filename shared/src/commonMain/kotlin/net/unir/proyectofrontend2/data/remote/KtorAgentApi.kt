@@ -8,9 +8,9 @@ class KtorAgentApi(
 ) : AbstractKtorApi(client), AgentApi {
     companion object {
         private const val BASE_ENDPOINT =
-            "https://raw.githubusercontent.com/jesuscastaner/proyectofrontend2/main/testapi"
+            "http://10.0.2.2:8080/api"
     }
 
     override suspend fun getAgents(): List<Agent> =
-        get("${BASE_ENDPOINT}/agents.json", default = emptyList())
+        get("${BASE_ENDPOINT}/agents", default = emptyList())
 }

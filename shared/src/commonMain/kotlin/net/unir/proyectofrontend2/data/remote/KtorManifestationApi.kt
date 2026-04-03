@@ -8,11 +8,11 @@ class KtorManifestationApi(
 ) : AbstractKtorApi(client), ManifestationApi {
     companion object {
         private const val BASE_ENDPOINT =
-            "https://raw.githubusercontent.com/jesuscastaner/proyectofrontend2/main/testapi"
+            "http://10.0.2.2:8080/api"
     }
 
     override suspend fun getManifestations(): List<Manifestation> =
-        get(path = "${BASE_ENDPOINT}/manifestations.json", default = emptyList())
+        get(path = "${BASE_ENDPOINT}/manifestations", default = emptyList())
 
 //    override suspend fun createManifestation(): Manifestation =
 //        post(
